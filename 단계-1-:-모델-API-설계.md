@@ -41,6 +41,7 @@
     }
   ]
 }
+```
 
 - ❌ 404 Not Found
 ```json
@@ -48,6 +49,7 @@
   "message": "not_found",
   "data": null
 }
+```
 
 - ❌ 500 Internal Server Error
 ```json
@@ -55,12 +57,13 @@
   "message": "internal_server_error",
   "data": null
 }
+```
 
 ---
 
-### 2. 퀴즈 생성
+## 2. 퀴즈 생성
 
-## 📥 요청 (Request)
+### 📥 요청 (Request)
 
 - **Method**: `POST`
 - **Content-Type**: `application/json`
@@ -71,6 +74,7 @@
 {
   "interview_id": "iv001"
 }
+```
 
 ### 📘 Query Parameters
 
@@ -108,6 +112,7 @@
     ]
   }
 }
+```
 
 ### ❌ 400 Bad Request
 ```json
@@ -115,6 +120,7 @@
   "message": "invalid_interview_id",
   "data": null
 }
+```
 
 ### ❌ 500 Internal Server Error
 ```json
@@ -122,12 +128,13 @@
   "message": "generation_failed",
   "data": null
 }
+```
 
 ---
 
-### 3. 퀴즈 정답 제출 및 확인
+## 3. 퀴즈 정답 제출 및 확인
 
-## 📥 요청 (Request)
+### 📥 요청 (Request)
 
 - **Method**: `POST`  
 - **Content-Type**: `application/json`
@@ -157,6 +164,7 @@
     }
   ]
 }
+```
 
 ### 📘 Query Parameters
 
@@ -193,6 +201,7 @@
     ]
   }
 }
+```
 
 ### ❌ 400 Bad Request
 ```json
@@ -200,6 +209,7 @@
   "message": "invalid_format",
   "data": null
 }
+```
 
 ### ❌ 500 Internal Server Error
 ```json
@@ -207,3 +217,4 @@
   "message": "scoring_failed",
   "data": null
 }
+```
