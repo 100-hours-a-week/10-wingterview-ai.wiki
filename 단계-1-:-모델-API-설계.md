@@ -15,9 +15,9 @@
 
 ---
 
-### 1. 면접 내용 조회
+## 1. 면접 내용 조회
 
-## 📥 요청 (Request)
+### 📥 요청 (Request)
 
 - **Method**: `GET`
 - **Content-Type**: 없음 (Query 방식)
@@ -30,9 +30,9 @@
 
 ---
 
-## 📤 응답 (Response)
+### 📤 응답 (Response)
 
-### ✅ 200 OK
+- ✅ 200 OK
 ```json
 {
   "message": "interview_history_fetched",
@@ -44,13 +44,15 @@
   ]
 }
 
-### ❌ 404 Not Found
+- ❌ 404 Not Found
+```json
 {
   "message": "not_found",
   "data": null
 }
 
 ### ❌ 500 Internal Server Error
+```json
 {
   "message": "internal_server_error",
   "data": null
@@ -81,6 +83,7 @@
 ## 📤 응답 (Response)
 
 ### ✅ 200 OK
+```json
 {
   "message": "quiz_generated",
   "data": {
@@ -109,12 +112,14 @@
 }
 
 ### ❌ 400 Bad Request
+```json
 {
   "message": "invalid_interview_id",
   "data": null
 }
 
 ### ❌ 500 Internal Server Error
+```json
 {
   "message": "generation_failed",
   "data": null
@@ -168,6 +173,7 @@
 ## 📤 응답 (Response)
 
 ### ✅ 200 OK
+```json
 {
   "message": "quiz_result",
   "data": {
@@ -191,12 +197,14 @@
 }
 
 ### ❌ 400 Bad Request
+```json
 {
   "message": "invalid_format",
   "data": null
 }
 
 ### ❌ 500 Internal Server Error
+```json
 {
   "message": "scoring_failed",
   "data": null
