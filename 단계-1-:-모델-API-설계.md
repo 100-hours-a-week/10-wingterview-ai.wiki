@@ -28,8 +28,6 @@
 |----------|--------|-----------|------------------|
 | user_id  | String | ✅        | 사용자 고유 식별자 |
 
----
-
 ### 📤 응답 (Response)
 
 - ✅ 200 OK
@@ -51,7 +49,7 @@
   "data": null
 }
 
-### ❌ 500 Internal Server Error
+- ❌ 500 Internal Server Error
 ```json
 {
   "message": "internal_server_error",
