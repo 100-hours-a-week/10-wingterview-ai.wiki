@@ -17,19 +17,16 @@
 
 ## 1. 면접 내용 조회
 
-### 📥 요청 (Request)
-
+### 요청 (Request)
 - **Method**: `GET`
 - **Content-Type**: 없음 (Query 방식)
 
-### 📘 Query Parameters
-
+### Query Parameters
 | 필드명   | 타입   | 필수 여부 | 설명             |
 |----------|--------|-----------|------------------|
 | user_id  | String | ✅        | 사용자 고유 식별자 |
 
-### 📤 응답 (Response)
-
+### 응답 (Response)
 - ✅ 200 OK
 ```json
 {
@@ -63,28 +60,24 @@
 
 ## 2. 퀴즈 생성
 
-### 📥 요청 (Request)
-
+### 요청 (Request)
 - **Method**: `POST`
 - **Content-Type**: `application/json`
 
-### 📘 Body 예시
-
+### Body 예시
 ```json
 {
   "interview_id": "iv001"
 }
 ```
 
-### 📘 Query Parameters
-
+### Query Parameters
 | 필드명   | 타입   | 필수 여부 | 설명             |
 |----------|--------|-----------|------------------|
 | interview_id  | String | ✅        | 사용자 고유 식별자 |
 
-## 📤 응답 (Response)
-
-### ✅ 200 OK
+### 응답 (Response)
+- ✅ 200 OK
 ```json
 {
   "message": "quiz_generated",
@@ -114,7 +107,7 @@
 }
 ```
 
-### ❌ 400 Bad Request
+- ❌ 400 Bad Request
 ```json
 {
   "message": "invalid_interview_id",
@@ -122,7 +115,7 @@
 }
 ```
 
-### ❌ 500 Internal Server Error
+- ❌ 500 Internal Server Error
 ```json
 {
   "message": "generation_failed",
@@ -134,13 +127,11 @@
 
 ## 3. 퀴즈 정답 제출 및 확인
 
-### 📥 요청 (Request)
-
+### 요청 (Request)
 - **Method**: `POST`  
 - **Content-Type**: `application/json`
 
-### 📘 Body 예시
-
+### Body 예시
 ```json
 {
   "quiz_id": "abc123",
@@ -166,8 +157,7 @@
 }
 ```
 
-### 📘 Query Parameters
-
+### Query Parameters
 | 필드명       | 타입       | 필수 여부 | 설명                                                              |
 |--------------|------------|-----------|-------------------------------------------------------------------|
 | quiz_id      | String     | ✅        | 퀴즈 고유 ID                                                      |
@@ -176,9 +166,8 @@
 | questions    | List       | ✅        | 각 문항의 전체 정보 (문제, 보기, 정답, 해설 포함)                |
 | submitted_at | Datetime   | ❌        | 제출 시각 (입력하지 않으면 서버에서 자동 생성됨)                 |
 
-## 📤 응답 (Response)
-
-### ✅ 200 OK
+## 응답 (Response)
+- ✅ 200 OK
 ```json
 {
   "message": "quiz_result",
@@ -203,7 +192,7 @@
 }
 ```
 
-### ❌ 400 Bad Request
+- ❌ 400 Bad Request
 ```json
 {
   "message": "invalid_format",
@@ -211,7 +200,7 @@
 }
 ```
 
-### ❌ 500 Internal Server Error
+- ❌ 500 Internal Server Error
 ```json
 {
   "message": "scoring_failed",
