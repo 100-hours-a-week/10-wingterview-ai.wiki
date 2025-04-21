@@ -3,55 +3,10 @@
 ## 엔드포인트
 | 기능                             | Method | Endpoint                               | 설명                                                 |
 |----------------------------------|--------|----------------------------------------|------------------------------------------------------|
-| 꼬리 질문 생성                    | POST   | `/interview/followup-questions`        | 메인 질문 + 키워드를 기반으로 꼬리 질문 4개 생성         |
-| 꼬리 질문 새로고침                | POST   | `/interview/followup-questions/refresh`| 기존 입력 기반 꼬리 질문 새로 생성 (다양성 확보용)        |
-| 최근 질문 기반 꼬리 질문 자동 생성 | POST   | `/interview/followup-questions/latest` | 가장 최근 received_question 기반으로 꼬리 질문 4개 생성 |
+| 꼬리 질문 생성                    | POST   | `/interview/{interview_id}/followup-questions`        | 메인 질문 + 키워드를 기반으로 꼬리 질문 4개 생성         |
+| 꼬리 질문 새로고침                | POST   | ` /interview/{interview_id}/followup-questions/refresh`| 꼬리 질문 새로 고침 |
 
-## 1. 꼬리 질문 조회 (최근 질문 기반)
-
-### 요청 (Request)
-- **Method**: `GET`
-- **Content-Type**: 없음 (Query 방식)
-
-### Query Parameters
-| 필드명       | 타입   | 필수 여부 | 설명                     |
-|--------------|--------|-----------|--------------------------|
-| user_id      | String | ✅        | 면접관 고유 ID            |
-| interview_id | String | ✅        | 인터뷰 세션 고유 ID       |
-
-### 응답 (Response)
-- ✅ 200 OK
-```json
-{
-  "message": "followup_questions_generated",
-  "data": [
-    "정규화를 하면 성능이 떨어질 수 있는 이유는?",
-    "정규화된 구조에서의 인덱스 활용 방식은?",
-    "정규화와 반정규화는 언제 선택하나요?",
-    "정규화가 과도할 때의 단점은?"
-  ]
-}
-```
-
-- ❌ 404 Not Found
-```json
-{
-  "message": "invalid_request",
-  "error": "No recent question found"
-}
-```
-
-- ❌ 500 Internal Server Error
-```json
-{
-  "message": "internal_server_error",
-  "data": null
-}
-```
-
----
-
-## 2. 꼬리 질문 생성 (입력 기반)
+## 1. 꼬리 질문 생성
 
 ### 요청 (Request)
 - **Method**: `POST`
@@ -62,11 +17,63 @@
 {
   "interview_id": "abc123",
   "user_id": 7,
-  "main_questions": [
-    "프로세스와 스레드의 차이는?",
-    "멀티스레딩의 장점은?"
-  ],
-  "keywords": ["멀티스레딩", "프로세스"]
+  "keyword": "멀티스레딩" (optional)
+}
+```
+
+### Query Parameters
+| 필드명       | 타입   | 필수 여부 | 설명                     |
+|--------------|--------|-----------|--------------------------|
+| user_id      | String | ✅        | 면접관 고유 ID            |
+| interview_id | String | ✅        | 인터뷰 세션 고유 ID       |
+| keyword | String | ❌ |꼬리 질문 생성에 참고되는 키워드 |
+
+### 응답 (Response)
+- ✅ 200 OK
+```json
+{
+  "message": "followup_questions_generated",
+  "followup_questions": [
+    "이 기술을 실제로 적용한 경험이 있나요?",
+    "이 개념의 한계점은 무엇이라고 생각하나요?",
+    "실무에서 자주 마주치는 예시가 있을까요?",
+    이 기술과 유사한 개념과의 차이를 설명해주세요."
+  ]
+}
+```
+
+- ❌ 404 Not Found
+```json
+{
+  "message": "invalid_request",
+  "error": "Missing required field: interview_id",
+  "followup_questions": null
+}
+```
+
+- ❌ 500 Internal Server Error
+```json
+{
+  "message": "internal_server_error",
+  "error": "An unexpected error occurred while generating questions. Please try again later.",
+  "followup_questions": null
+}
+```
+
+---
+
+## 2. 꼬리 질문 새로고침
+
+### 요청 (Request)
+- **Method**: `POST`
+- **Content-Type**: `application/json`
+
+### Body 예시
+```json
+{
+  "interview_id": "abc123",
+  "user_id": 7,
+  "keyword": "멀티스레딩" (optional)
 }
 ```
 
@@ -75,80 +82,18 @@
 |----------------|---------|-----------|--------------------------------|
 | interview_id   | String  | ✅        | 인터뷰 세션 고유 ID           |
 | user_id        | Integer | ✅        | 면접관 고유 ID                |
-| main_questions | List    | ✅        | 메인 질문 리스트               |
-| keywords       | List    | ✅        | 꼬리 질문 생성을 위한 키워드들 |
-
-### 응답 (Response)
-- ✅ 200 OK
-```json
-{
-  "message": "followup_questions_generated",
-  "data": [
-    "멀티스레딩에서 race condition을 방지하는 방법은?",
-    "스레드 간 자원 공유가 어떻게 이루어지나요?",
-    "멀티스레딩이 적합하지 않은 상황은?",
-    "프로세스 간 통신은 어떤 방식으로 이루어지나요?"
-  ]
-}
-```
-
-- ❌ 400 Bad Request
-```json
-{
-  "message": "invalid_request",
-  "error": "Missing required fields"
-}
-```
-
-- ❌ 500 Internal Server Error
-```json
-{
-  "message": "internal_server_error",
-  "data": null
-}
-```
-
----
-
-## 3. 꼬리 질문 새로고침
-
-### 요청 (Request)
-- **Method**: `POST`  
-- **Content-Type**: `application/json`
-
-### Body 예시
-```json
-{
-  "interview_id": "abc123",
-  "user_id": 7,
-  "main_questions": [
-    "프로세스와 스레드의 차이는?",
-    "멀티스레딩의 장점은?"
-  ],
-  "keywords": ["멀티스레딩", "프로세스"],
-  "refresh_time": "2025-04-17T15:00:00"
-}
-```
-
-### Request Body Parameters
-| 필드명         | 타입       | 필수 여부 | 설명                                      |
-|----------------|------------|-----------|-------------------------------------------|
-| interview_id   | String     | ✅        | 인터뷰 세션 고유 ID                      |
-| user_id        | String     | ✅        | 면접관 고유 ID                           |
-| main_questions | List       | ✅        | 메인 질문 리스트                          |
-| keywords       | List       | ✅        | 꼬리 질문 생성을 위한 키워드              |
-| refresh_time   | Datetime   | ❌        | 새로고침 기준 시간 (클라이언트 요청 시간 등) |
+| keyword       | List    | ❌       | 꼬리 질문 생성에 참고되는 키워드 |
 
 ### 응답 (Response)
 - ✅ 200 OK
 ```json
 {
   "message": "followup_questions_refreshed",
-  "data": [
-    "스레드와 프로세스는 각각 어떤 자원을 사용하는가?",
-    "멀티스레딩 환경에서 동기화는 어떻게 처리되는가?",
-    "프로세스 간 통신 방식의 장단점은?",
-    "멀티스레딩 구현 시 주의할 점은?"
+  "followup_questions": [
+    "동시성 문제를 어떻게 해결할 수 있을까요?",
+    "이 개념의 활용 예시는 무엇인가요?",
+    "다른 기술과 비교했을 때 어떤 장단점이 있나요?",
+    "실제 프로젝트에서 이 개념을 적용한 적이 있나요?"
   ]
 }
 ```
@@ -157,7 +102,8 @@
 ```json
 {
   "message": "invalid_request",
-  "error": "Invalid input format"
+  "error": "Missing required field: interview_id",
+  "followup_questions": null
 }
 ```
 
@@ -165,7 +111,8 @@
 ```json
 {
   "message": "internal_server_error",
-  "data": null
+  "error": "An unexpected error occurred while generating questions. Please try again later.",
+  "followup_questions": null
 }
 ```
 
