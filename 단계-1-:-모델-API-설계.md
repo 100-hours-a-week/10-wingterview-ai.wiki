@@ -119,15 +119,15 @@
 ```plaintext
 [사용자 입력 (keyword)]
         ↓
-RecentQuestionFetcher <- (자동 조회)
+RecentQuestionFetcher  ← (user_id 기반 최근 질문 자동 조회)
         ↓
-PromptBuilder <- (contents + keyword)
+EmbeddingService       ← (최근 질문 벡터화)
         ↓
-LLMInferenceAPI <- (프롬프트 전달)
+VectorRetriever        ← (Chroma 등에서 유사 질문 검색)
         ↓
-EmbeddingService (optional)
+PromptBuilder          ← (최근 질문 + 유사 질문 + keyword 로 프롬프트 생성)
         ↓
-VectorRetriever (optional)
+LLMInferenceService    ← (프롬프트 전달하여 꼬리 질문 생성)
 
 ```
 
