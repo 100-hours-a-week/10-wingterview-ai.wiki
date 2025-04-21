@@ -116,7 +116,9 @@
 
 ## 1-4. 시스템 내 역할 및 연동 구조
 
-![module drawio](https://github.com/user-attachments/assets/f046f41c-6a11-4dba-9f28-7d5abe1c8101)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f046f41c-6a11-4dba-9f28-7d5abe1c8101" alt="module drawio" />
+</p>
 
 | 모듈 이름 (Class/Service) | 책임 (기능 범위)                            | 독립 이유 (설계상 분리 목적)                         |
 |---------------------------|--------------------------------------------|------------------------------------------------------|
