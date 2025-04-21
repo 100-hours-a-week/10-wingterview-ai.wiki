@@ -6,7 +6,7 @@
 | 꼬리 질문 생성                    | POST   | `/interview/followup-questions`        | 서버는 user_id를 기준으로 received_question 테이블에서 가장 최근에 받은 질문 (recieved_at 기준 최신)을 자동 조회하고 클라이언트에서 전달된 keyword(선택 사항)를 함께 사용하여 꼬리 질문 4개를 생성         |
 | 꼬리 질문 새로고침                | POST   | ` /interview/followup-questions/refresh`| 서버는 user_id를 기준으로 received_question 테이블에서 가장 최근에 받은 질문 (recieved_at 기준 최신)을 자동 조회하고 클라이언트에서 전달된 keyword(선택 사항)를 사용하여 기존에 생성된 꼬리 질문을 재사용하지 않고, 새롭게 4개의 질문을 생성|
 
-## 1. 꼬리 질문 생성
+## 1-1. 꼬리 질문 생성
 
 ### 요청 (Request)
 - **Method**: `POST`
@@ -60,7 +60,7 @@
 
 ---
 
-## 2. 꼬리 질문 새로고침
+## 1-2. 꼬리 질문 새로고침
 
 ### 요청 (Request)
 - **Method**: `POST`
