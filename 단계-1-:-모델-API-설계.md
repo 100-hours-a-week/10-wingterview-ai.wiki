@@ -116,20 +116,7 @@
 
 ## 1-4. 시스템 내 역할 및 연동 구조
 
-```plaintext
-[사용자 입력 (keyword)]
-        ↓
-RecentQuestionFetcher  ← (user_id 기반 최근 질문 자동 조회)
-        ↓
-EmbeddingService       ← (최근 질문 벡터화)
-        ↓
-VectorRetriever        ← (Chroma 등에서 유사 질문 검색)
-        ↓
-PromptBuilder          ← (최근 질문 + 유사 질문 + keyword 로 프롬프트 생성)
-        ↓
-LLMInferenceService    ← (프롬프트 전달하여 꼬리 질문 생성)
-
-```
+![module drawio](https://github.com/user-attachments/assets/f046f41c-6a11-4dba-9f28-7d5abe1c8101)
 
 | 모듈 이름 (Class/Service) | 책임 (기능 범위)                            | 독립 이유 (설계상 분리 목적)                         |
 |---------------------------|--------------------------------------------|------------------------------------------------------|
