@@ -3,8 +3,9 @@
 ## 엔드포인트
 | 기능                             | Method | Endpoint                               | 설명                                                 |
 |----------------------------------|--------|----------------------------------------|------------------------------------------------------|
-| 꼬리 질문 생성                    | POST   | `/interview/{interview_id}/followup-questions`        | 메인 질문 + 키워드를 기반으로 꼬리 질문 4개 생성         |
-| 꼬리 질문 새로고침                | POST   | ` /interview/{interview_id}/followup-questions/refresh`| 꼬리 질문 새로 고침 |
+| 꼬리 질문 생성                    | POST   | `/interview/followup-questions`        | 서버는 user_id를 기준으로 received_question 테이블에서 가장 최근에 받은 질문 (recieved_at 기준 최신)을 자동 조회하고 클라이언트에서 전달된 keyword(선택 사항)를 함께 사용하여 꼬리 질문 4개를 생성         |
+| 꼬리 질문 새로고침                | POST   | ` /interview/followup-questions/refresh`| 서버는 user_id를 기준으로 received_question 테이블에서 가장 최근에 받은 질문 (recieved_at 기준 최신)을 자동 조회하고, 
+클라이언트에서 전달된 keyword(선택 사항)를 사용하여 기존에 생성된 꼬리 질문을 재사용하지 않고, 새롭게 4개의 질문을 생성|
 
 ## 1. 꼬리 질문 생성
 
@@ -15,9 +16,8 @@
 ### Body 예시
 ```json
 {
-  "interview_id": "abc123",
   "user_id": 7,
-  "keyword": "멀티스레딩" (optional)
+  "keyword": "멀티스레딩" 
 }
 ```
 
@@ -25,7 +25,6 @@
 | 필드명       | 타입   | 필수 여부 | 설명                     |
 |--------------|--------|-----------|--------------------------|
 | user_id      | String | ✅        | 면접관 고유 ID            |
-| interview_id | String | ✅        | 인터뷰 세션 고유 ID       |
 | keyword | String | ❌ |꼬리 질문 생성에 참고되는 키워드 |
 
 ### 응답 (Response)
@@ -46,7 +45,7 @@
 ```json
 {
   "message": "invalid_request",
-  "error": "Missing required field: interview_id",
+  "error": "Missing required field: user_id",
   "followup_questions": null
 }
 ```
@@ -71,18 +70,16 @@
 ### Body 예시
 ```json
 {
-  "interview_id": "abc123",
   "user_id": 7,
-  "keyword": "멀티스레딩" (optional)
+  "keyword": "멀티스레딩" 
 }
 ```
 
 ### Request Body Parameters
 | 필드명         | 타입    | 필수 여부 | 설명                           |
 |----------------|---------|-----------|--------------------------------|
-| interview_id   | String  | ✅        | 인터뷰 세션 고유 ID           |
 | user_id        | Integer | ✅        | 면접관 고유 ID                |
-| keyword       | List    | ❌       | 꼬리 질문 생성에 참고되는 키워드 |
+| keyword       | String    | ❌       | 꼬리 질문 생성에 참고되는 키워드 |
 
 ### 응답 (Response)
 - ✅ 200 OK
@@ -102,7 +99,7 @@
 ```json
 {
   "message": "invalid_request",
-  "error": "Missing required field: interview_id",
+  "error": "Missing required field: user_id",
   "followup_questions": null
 }
 ```
@@ -118,30 +115,31 @@
 
 ---
 
-# 🧩 시스템 내 역할 및 연동 구조
+# 시스템 내 역할 및 연동 구조
 
 ```plaintext
-[사용자 입력 (메인 질문 + 키워드)]
+[사용자 입력 (keyword)]
         ↓
-EmbeddingService
+RecentQuestionFetcher <- (자동 조회)
         ↓
-VectorRetriever
+PromptBuilder <- (contents + keyword)
         ↓
-PromptBuilder
+LLMInferenceAPI <- (프롬프트 전달)
         ↓
-LLMInferenceAPI
+EmbeddingService (optional)
         ↓
-FeedbackCollector
+VectorRetriever (optional)
+
 ```
 
 | 모듈 이름 (Class/Service) | 책임 (기능 범위)                            | 독립 이유 (설계상 분리 목적)                         |
 |---------------------------|--------------------------------------------|------------------------------------------------------|
-| EmbeddingService          | 질문을 벡터로 변환 (KULLM 등)               | 모델 교체 시 영향 최소화                             |
-| VectorRetriever           | Chroma DB에서 유사 질문 검색               | DB/검색 기준 변경에도 파이프라인 영향 최소화         |
-| PromptBuilder             | 입력 및 유사 질문을 조합하여 프롬프트 구성 | 다양한 템플릿 실험 및 A/B 테스트 가능                 |
-| LLMInferenceAPI           | 꼬리 질문 생성 (LLM 호출)                  | LLM 종류 또는 서빙 방식 변경 시 모듈 재사용 가능      |
-| FeedbackCollector         | 사용자 평가 수집 및 품질 개선 루프 구축    | 학습 루프를 분리하여 추론과 독립적으로 운용 가능     |
-| ModelOrchestrator (선택)  | 모듈 간 제어 흐름, 에러 핸들링             | 통합 관리 및 에러 복구 전략 수립 용이                |
+| RecentQuestionFetcher | user_id 기반으로 received_question테이블에서 최신 질문을 조회 | 질문 선택/ 자동 조회 유연성 확보 |
+| PromptBuilder | 최신 질문(contents) + keyword(사용자 입력, 캐쉬) 기반으로 프롬프트 템플릿 구성 | 새로고침 여부, 프롬프트 정책에 따른 유연한 템플릿 적용 가능 |
+| EmbeddingService(옵션)          | 질문을 벡터로 변환 (KULLM)               | 임베딩 모델 교체 시 영향 최소화                             |
+| VectorRetriever(옵션)           | Chroma DB에서 유사 질문 검색               | 검색 기반 다양성 강화. 향후 RAG 확장 시 대비        |
+| LLMInferenceAPI           | 완성된 프롬프트로 꼬리 질문 4개 생성            | LLM 종류 또는 서빙 방식 변경 시 모듈 재사용 가능      |
+| ModelOrchestrator (선택)  | 전체 모듈 실행 흐름 관리 및 에러 처리             | 통합 관리 및 에러 복구 전략 수립 용이                |
 <br>
 ---
 <br>
