@@ -1,6 +1,6 @@
 # WingTerView AI Wiki
 
-### [서비스 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/)  
+### [서비스 바로가기](https://wingterview.com)  
 [AI Repository](https://github.com/100-hours-a-week/10-team-matching-quiz-ai/)
 
 <br />
