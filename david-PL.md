@@ -49,7 +49,7 @@
 - 모델: Qwen3-8B (QLoRA + SFT 파인튜닝)
 
 - 핵심 파일 :
-quiz_generator_model.py : 퀴즈 생성 모델 로딩 및 추론 함수 </br>
+quiz_generator_model.py : 퀴즈 생성 모델 로딩 및 추론 함수 <br/>
 quiz_generator_api.py : FastAPI 기반 퀴즈 생성 API 구현
 quiz_generator_parser.py : LLM 출력 파싱 및 문제/선지/해설 등 정제
 quiz_worker.py : RabbitMQ 워커, 비동기 퀴즈 생성 및 메시지 처리
@@ -60,6 +60,7 @@ quiz_finetune.jsonl : 파인튜닝용 퀴즈(문제/선지/정답/해설/난이�
 
 
 ## 파인튜닝 데이터 구조 (jsonl 샘플)
+```json
 {
   "input": "다음 중 웹 브라우저에서 데이터를 저장하는 기술이 아닌 것은?",
   "output": {
@@ -75,7 +76,7 @@ quiz_finetune.jsonl : 파인튜닝용 퀴즈(문제/선지/정답/해설/난이�
     "explanation": "쿠키, 세션 스토리지, 로컬 스토리지는 모두 클라이언트(웹 브라우저) 측에서 데이터를 저장하는 기술입니다. 서버 스토리지는 서버 측의 데이터베이스나 파일 시스템을 의미합니다."
   }
 }
-
+````
 ## 퀴즈 생성 및 평가 파이프라인
 - 질문 리스트 입력
 - 전처리 및 중복 제거
