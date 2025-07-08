@@ -36,7 +36,7 @@
           "SOAP 기반이다",
           "FTP 프로토콜을 사용한다"
         ],
-        "answer_index": 0,
+        "answer_index": 1,
         "explanation": "REST API는 stateless(무상태) 통신을 지원한다."
       }
     ]
