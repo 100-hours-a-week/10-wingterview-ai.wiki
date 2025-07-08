@@ -1,4 +1,4 @@
-# WingTerView AI - Quiz 기능 위키
+# WingTerView AI - Quiz 기능 WIKI
 
 ## 기능 개요
 
