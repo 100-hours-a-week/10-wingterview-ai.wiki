@@ -48,13 +48,13 @@
 ## 주요 코드 구조 및 흐름
 - 모델: Qwen3-8B (QLoRA + SFT 파인튜닝)
 
-- 핵심 파일 :
+- 핵심 파일 : <br/>
 quiz_generator_model.py : 퀴즈 생성 모델 로딩 및 추론 함수 <br/>
-quiz_generator_api.py : FastAPI 기반 퀴즈 생성 API 구현
-quiz_generator_parser.py : LLM 출력 파싱 및 문제/선지/해설 등 정제
-quiz_worker.py : RabbitMQ 워커, 비동기 퀴즈 생성 및 메시지 처리
+quiz_generator_api.py : FastAPI 기반 퀴즈 생성 API 구현 <br/>
+quiz_generator_parser.py : LLM 출력 파싱 및 문제/선지/해설 등 정제 <br/>
+quiz_worker.py : RabbitMQ 워커, 비동기 퀴즈 생성 및 메시지 처리 <br/>
 
-파인튜닝 데이터셋 파일 : 
+파인튜닝 데이터셋 파일 : <br/>
 quiz_finetune.jsonl : 파인튜닝용 퀴즈(문제/선지/정답/해설/난이도) 구조 데이터
 
 
@@ -88,7 +88,7 @@ quiz_finetune.jsonl : 파인튜닝용 퀴즈(문제/선지/정답/해설/난이�
 ## 실험/성능 결과
 실험명 | 설명 | 주요 Metric | 결과 요약
 -- | -- | -- | --
-QLoRA + SFT | 하/중/상 난이도별 자동화 퀴즈 | Loss, 정답률 | val_acc: 0.86 (1300 step), 생성 속도 평균 5s
+QLoRA + SFT | 하/중/상 난이도별 자동화 퀴즈 | Loss, 정답률 | val_acc: 0.88 (1300 step), 생성 속도 평균 6s
 
 ## 퀴즈 생성 프로세스 개선 히스토리
 
