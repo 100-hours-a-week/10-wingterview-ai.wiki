@@ -12,7 +12,7 @@
 
 ```json
 {
-  "user_id": "user001",
+  "interview_id": "interview001",
   "question_list": [
     "REST API란 무엇인가요?",
     "머신러닝과 딥러닝의 차이점은 무엇인가요?",
@@ -25,7 +25,7 @@
 {
   "message": "quiz_generated",
   "data": {
-    "user_id": "user001",
+    "interview_id": "interview001",
     "questions": [
       {
         "difficulty": "하",
@@ -40,22 +40,41 @@
         "explanation": "REST API는 stateless(무상태) 통신을 지원한다."
       }
     ]
-  }
+  },
+  // ... 10문제
 }
 ```
 
 ## 주요 코드 구조 및 흐름
 모델: Qwen3-8B (QLoRA + SFT 파인튜닝)
 
-주요 파일:
+핵심 파일 :
+quiz_generator_model.py : 퀴즈 생성 모델 로딩 및 추론 함수
+quiz_generator_api.py : FastAPI 기반 퀴즈 생성 API 구현
+quiz_generator_parser.py : LLM 출력 파싱 및 문제/선지/해설 등 정제
+quiz_worker.py : RabbitMQ 워커, 비동기 퀴즈 생성 및 메시지 처리
 
-inference.py : 모델 로딩 및 퀴즈 일괄 생성 함수
-api.py : FastAPI 기반 퀴즈 생성 API
-test_api.py : pytest를 이용한 API 테스트
-quiz_finetune.jsonl : 파인튜닝용 데이터셋 (문제/선지/정답/해설/난이도)
+파인튜닝 데이터셋 파일 : 
+quiz_finetune.jsonl : 파인튜닝용 퀴즈(문제/선지/정답/해설/난이도) 구조 데이터
+
+
 
 ## 파인튜닝 데이터 구조 (jsonl 샘플)
-{"input": "다음 중 웹 브라우저에서 데이터를 저장하는 기술이 아닌 것은?", "output": {"difficulty": "하", "question": "다음 중 웹 브라우저에서 데이터를 저장하는 기술이 아닌 것은?", "options": ["쿠키(Cookies)", "세션 스토리지(Session Storage)", "로컬 스토리지(Local Storage)", "서버 스토리지(Server Storage)"], "answer_index": 4, "explanation": "쿠키, 세션 스토리지, 로컬 스토리지는 모두 클라이언트(웹 브라우저) 측에서 데이터를 저장하는 기술입니다. 서버 스토리지는 서버 측의 데이터베이스나 파일 시스템을 의미합니다."}}
+{
+  "input": "다음 중 웹 브라우저에서 데이터를 저장하는 기술이 아닌 것은?",
+  "output": {
+    "difficulty": "하",
+    "question": "다음 중 웹 브라우저에서 데이터를 저장하는 기술이 아닌 것은?",
+    "options": [
+      "쿠키(Cookies)",
+      "세션 스토리지(Session Storage)",
+      "로컬 스토리지(Local Storage)",
+      "서버 스토리지(Server Storage)"
+    ],
+    "answer_index": 4,
+    "explanation": "쿠키, 세션 스토리지, 로컬 스토리지는 모두 클라이언트(웹 브라우저) 측에서 데이터를 저장하는 기술입니다. 서버 스토리지는 서버 측의 데이터베이스나 파일 시스템을 의미합니다."
+  }
+}
 
 ## 퀴즈 생성 및 평가 파이프라인
 - 질문 리스트 입력
