@@ -23,7 +23,6 @@
   ]
 }
 
-</details> <details> <summary><strong>출력 예시 (JSON)</strong></summary>
 {
   "message": "quiz_generated",
   "data": {
@@ -44,7 +43,6 @@
     ]
   }
 }
-</details>'''
 
 ##주요 코드 구조 및 흐름
 모델: Qwen3-8B (QLoRA + SFT 파인튜닝)
