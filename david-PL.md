@@ -22,9 +22,10 @@
     "Transformer는 언제 사용하나요?"
   ]
 }
-</details> 
+</details>``` 
 <details> 
 <summary><strong>출력 예시 (JSON)</strong></summary>
+```json
 {
   "message": "quiz_generated",
   "data": {
@@ -46,6 +47,7 @@
   }
 }
 </details>```
+
 ##주요 코드 구조 및 흐름
 모델: Qwen3-8B (QLoRA + SFT 파인튜닝)
 
