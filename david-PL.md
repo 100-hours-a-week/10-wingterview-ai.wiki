@@ -46,10 +46,10 @@
 ```
 
 ## 주요 코드 구조 및 흐름
-모델: Qwen3-8B (QLoRA + SFT 파인튜닝)
+- 모델: Qwen3-8B (QLoRA + SFT 파인튜닝)
 
-핵심 파일 :
-quiz_generator_model.py : 퀴즈 생성 모델 로딩 및 추론 함수
+- 핵심 파일 :
+quiz_generator_model.py : 퀴즈 생성 모델 로딩 및 추론 함수 </br>
 quiz_generator_api.py : FastAPI 기반 퀴즈 생성 API 구현
 quiz_generator_parser.py : LLM 출력 파싱 및 문제/선지/해설 등 정제
 quiz_worker.py : RabbitMQ 워커, 비동기 퀴즈 생성 및 메시지 처리
