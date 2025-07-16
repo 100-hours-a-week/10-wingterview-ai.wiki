@@ -31,28 +31,25 @@
 ```
 
 ## 성능 및 주요 성과
-- **평균 응답 속도 70% 개선** (10초 → 3초)
-- **실시간 트래픽 대응 및 메시지 유실 0건**
-- **LLM 파인튜닝-서빙-운영까지 End-to-End 경험 확보**
-
-## 기술 스택
-- **LLM**: vLLM, 4-bit 양자화, SFT, RAG
-- **MLOps**: Langfuse, GCP
-- **메시징**: RabbitMQ
-- **벡터DB**: ChromaDB
-- **언어**: Python
-- **기타**: FastAPI, aio-pika
+- **평균 응답 속도 70% 개선** (10초 → 3초)
+- **실시간 트래픽 대응 및 메시지 유실 0건**
+- **LLM 파인튜닝-서빙-운영까지 End-to-End 경험 확보**
 
 ## 주요 구현 모듈
-- `app/workers/quiz_worker.py`: 퀴즈 생성 요청 비동기 처리 워커
-- `app/workers/stt_feedback_worker.py`: STT 피드백 요청 비동기 처리 워커
-- `app/api/question_generator/`: 꼬리 질문 생성 API 및 로직
-- `app/vector_db/`: RAG용 ChromaDB 연동
+- `app/workers/quiz_worker.py`: 퀴즈 생성 요청 비동기 처리 워커
+- `app/workers/stt_feedback_worker.py`: STT 피드백 요청 비동기 처리 워커
+- `app/api/question_generator/`: 꼬리 질문 생성 API 및 로직
+- `app/vector_db/`: RAG용 ChromaDB 연동
 
 ## 동작 방식
-1. **사용자**가 음성 데이터를 제출 → API 서버가 STT 변환 후 RabbitMQ에 메시지 전송
-2. **워커**가 메시지를 비동기로 수신, 요청 객체 생성 후 LLM API 호출(퀴즈, 피드백 등)
-3. **LLM 추론**은 vLLM 및 4-bit 양자화 모델로 빠르고 효율적으로 수행
-4. **RAG**: 꼬리질문 생성 시 ChromaDB에서 관련 맥락을 검색해 활용
-5. **결과**는 RabbitMQ를 통해 다시 사용자에게 전달
-6. **Langfuse**로 모든 LLM 작업 실시간 모니터링
+1. **사용자**가 음성 데이터를 제출 → API 서버가 STT 변환 후 RabbitMQ에 메시지 전송
+
+2. **워커**가 메시지를 비동기로 수신, 요청 객체 생성 후 LLM API 호출(퀴즈, 피드백 등)
+
+3. **LLM 추론**은 vLLM 및 4-bit 양자화 모델로 빠르고 효율적으로 수행
+
+4. **RAG**: 꼬리질문 생성 시 ChromaDB에서 관련 맥락을 검색해 활용
+
+5. **결과**는 RabbitMQ를 통해 다시 사용자에게 전달
+
+6. **Langfuse**로 모든 LLM 작업 실시간 모니터링
